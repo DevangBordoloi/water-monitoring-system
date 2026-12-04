@@ -26,7 +26,7 @@ void setup() {
     esp32_hal::Esp32Clock clock;
     esp32_hal::Esp32NetworkClient network(WIFI_SSID, WIFI_PASSWORD);
     esp32_hal::Esp32PowerSleepController powerSleep;
-    blynk_transport::BlynkTransport transport(BLYNK_AUTH_TOKEN);
+    blynk_transport::BlynkTransport transport(BLYNK_AUTH_TOKEN, "blr1.blynk.cloud");
 
     water_core::AlertFlags prevAlerts{};
     prevAlerts.lowWater    = s_rtcLowWaterAlert;
