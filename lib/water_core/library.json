@@ -1,0 +1,31 @@
+{
+  "name": "water_core",
+  "version": "1.0.0",
+  "description": "Pure C++17 domain logic for solar-powered water level monitoring (UART sensor parsing, tank calibration, MAX17048 driver, alert evaluation, power sequencing).",
+  "keywords": [
+    "water-level",
+    "max17048",
+    "telemetry",
+    "iot",
+    "esp32"
+  ],
+  "authors": [
+    {
+      "name": "Water Monitoring System",
+      "maintainer": true
+    }
+  ],
+  "license": "MIT",
+  "frameworks": "*",
+  "platforms": "*",
+  "dependencies": [],
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src",
+    "flags": [
+      "-std=c++17",
+      "-Wall",
+      "-Wextra"
+    ]
+  }
+}

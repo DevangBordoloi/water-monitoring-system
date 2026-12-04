@@ -1,0 +1,17 @@
+# PlatformIO & CMake build outputs
+.pio/
+build/
+
+# Python caches & pytest artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local secrets (never commit real Wi-Fi or Blynk tokens)
+src/secrets.h
+
+# IDE & OS metadata
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
