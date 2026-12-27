@@ -1,6 +1,6 @@
 # Hardware Architecture, Solar/Battery Sizing & Complete Bill of Materials (BOM)
 
-This document details the six hardware fixes applied to [hardware/schematic_updated.json](../hardware/schematic_updated.json) and [hardware/pcb_updated.json](../hardware/pcb_updated.json), best-effort battery and solar panel recommendations for the **Roof** and **Courtyard** nodes, charge-current resistor ($R_{CS}$) sizing math, rooftop thermal precautions, and the complete 22-component Bill of Materials. Scope is monitoring and alerts only (no water pump control and no ESP-NOW bridge).
+This document details the six hardware fixes applied to [hardware/schematic.json](../hardware/schematic.json) and [hardware/pcb.json](../hardware/pcb.json), best-effort battery and solar panel recommendations for the **Roof** and **Courtyard** nodes, charge-current resistor ($R_{CS}$) sizing math, rooftop thermal precautions, and the complete 22-component Bill of Materials. Scope is monitoring and alerts only (no water pump control and no ESP-NOW bridge).
 
 ---
 
@@ -52,7 +52,7 @@ This document details the six hardware fixes applied to [hardware/schematic_upda
 
 ## 3. Complete Bill of Materials (22 Canonical Designators)
 
-Every designator below matches [hardware/schematic_updated.json](../hardware/schematic_updated.json) and [hardware/pcb_updated.json](../hardware/pcb_updated.json) 1-for-1:
+Every designator below matches [hardware/schematic.json](../hardware/schematic.json) and [hardware/pcb.json](../hardware/pcb.json) 1-for-1:
 
 | Designator | Value / Part Number | Package / Footprint | Qty | Description & Circuit Role |
 | :--- | :--- | :--- | :--- | :--- |

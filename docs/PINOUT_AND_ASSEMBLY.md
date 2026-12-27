@@ -6,7 +6,7 @@ This guide covers the canonical GPIO pin mapping on the **ESP32-C3 SuperMini (`U
 
 ## 1. Canonical ESP32-C3 SuperMini (`U1`) GPIO Pinout Table
 
-The pin assignments below match [hardware/schematic_updated.json](../hardware/schematic_updated.json), [hardware/pcb_updated.json](../hardware/pcb_updated.json), and [src/Esp32Hal.h](../src/Esp32Hal.h):
+The pin assignments below match [hardware/schematic.json](../hardware/schematic.json), [hardware/pcb.json](../hardware/pcb.json), and [src/Esp32Hal.h](../src/Esp32Hal.h):
 
 | `U1` Pin | GPIO Name | Net Name | Connected Component & Pin | Direction / Level | Function & Deep-Sleep Behavior |
 | :--- | :--- | :--- | :--- | :--- | :--- |

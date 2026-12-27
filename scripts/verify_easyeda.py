@@ -1812,8 +1812,8 @@ def verify_all(sch_data: dict[str, Any], pcb_data: dict[str, Any]) -> Verificati
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify EasyEDA Standard v6.x schematic and PCB JSON files.")
-    parser.add_argument("--schematic", required=True, type=Path, help="Path to schematic_updated.json")
-    parser.add_argument("--pcb", required=True, type=Path, help="Path to pcb_updated.json")
+    parser.add_argument("--schematic", required=True, type=Path, help="Path to schematic.json")
+    parser.add_argument("--pcb", required=True, type=Path, help="Path to pcb.json")
     args = parser.parse_args()
 
     try:

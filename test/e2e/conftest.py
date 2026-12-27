@@ -90,7 +90,7 @@ def sut_root() -> Path:
 
 @pytest.fixture(scope="session")
 def schematic_path(sut_root: Path) -> Path:
-    p = sut_root / "hardware" / "schematic_updated.json"
+    p = sut_root / "hardware" / "schematic.json"
     if not p.is_file():
         pytest.fail(f"Missing required EDA schematic deliverable: {p}")
     return p
@@ -98,7 +98,7 @@ def schematic_path(sut_root: Path) -> Path:
 
 @pytest.fixture(scope="session")
 def pcb_path(sut_root: Path) -> Path:
-    p = sut_root / "hardware" / "pcb_updated.json"
+    p = sut_root / "hardware" / "pcb.json"
     if not p.is_file():
         pytest.fail(f"Missing required EDA PCB deliverable: {p}")
     return p

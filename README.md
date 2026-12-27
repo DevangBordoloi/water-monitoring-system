@@ -12,8 +12,8 @@ The firmware architecture separates hardware-agnostic C++17 domain logic (`lib/w
 - [Layout_Updated.jpeg](Layout_Updated.jpeg) — Updated EasyEDA schematic image for the **Roof & Courtyard Solar Tank Nodes (`x2`)**, including the **Option A (External IPEX / 31mm Whip Antenna)** and **Option C (1st-Floor USB Bridge)** situation selector panel.
 - [Layout_OptionC_Bridge.jpeg](Layout_OptionC_Bridge.jpeg) — EasyEDA schematic image for the optional **Option C 1st-Floor Indoor USB-C ESP32-C3 Bridge** (used only if rooftop Wi-Fi signal is below `-82 dBm`).
 - `hardware/`
-  - [hardware/schematic_updated.json](hardware/schematic_updated.json) — EasyEDA Standard (`docType: "1"`) schematic incorporating all 6 critical circuit fixes plus Option A/C annotations.
-  - [hardware/pcb_updated.json](hardware/pcb_updated.json) — EasyEDA Standard (`docType: "3"`) 2-layer routed PCB layout synchronized with the updated schematic.
+  - [hardware/schematic.json](hardware/schematic.json) — EasyEDA Standard (`docType: "1"`) schematic incorporating all 6 critical circuit fixes plus Option A/C annotations.
+  - [hardware/pcb.json](hardware/pcb.json) — EasyEDA Standard (`docType: "3"`) 2-layer routed PCB layout synchronized with the updated schematic.
   - [hardware/schematic_option_c_bridge.json](hardware/schematic_option_c_bridge.json) — EasyEDA Standard (`docType: "1"`) schematic for the Option C 1st-Floor Indoor USB-C Bridge.
 - `lib/water_core/` — Pure C++17 core library (zero Arduino/ESP32 headers):
   - `UartWaterSensor` (`3.3V` TTL UART frame sync, `Sum8`/`XOR` checksum validation, 5-sample median filter, outlier rejection)

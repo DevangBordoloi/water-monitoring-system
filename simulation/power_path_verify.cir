@@ -1,5 +1,5 @@
 * Solar Water Monitoring System — Ngspice Analog Power Path Verification
-* Matches hardware/schematic_updated.json (U5 18650, H2 BMS, SW1, D1 B220A low-Vf Schottky,
+* Matches hardware/schematic.json (U5 18650, H2 BMS, SW1, D1 B220A low-Vf Schottky,
 * U7 XC6220B331MR-G 3.3V LDO, C1 47uF + C2 10uF + C3 0.1uF, C5 10uF, R5 1k + C4 0.1uF,
 * Q1 AO3401A high-side P-MOSFET + R1 100R + R2 100k)
 *

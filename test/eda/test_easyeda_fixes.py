@@ -27,8 +27,8 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import verify_easyeda as ve  # noqa: E402
 
-SCH_PATH = REPO_ROOT / "hardware" / "schematic_updated.json"
-PCB_PATH = REPO_ROOT / "hardware" / "pcb_updated.json"
+SCH_PATH = REPO_ROOT / "hardware" / "schematic.json"
+PCB_PATH = REPO_ROOT / "hardware" / "pcb.json"
 
 
 @pytest.fixture(scope="module")
