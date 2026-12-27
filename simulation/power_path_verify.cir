@@ -1,0 +1,70 @@
+* Solar Water Monitoring System — Ngspice Analog Power Path Verification
+* Matches hardware/schematic_updated.json (U5 18650, H2 BMS, SW1, D1 B220A low-Vf Schottky,
+* U7 XC6220B331MR-G 3.3V LDO, C1 47uF + C2 10uF + C3 0.1uF, C5 10uF, R5 1k + C4 0.1uF,
+* Q1 AO3401A high-side P-MOSFET + R1 100R + R2 100k)
+*
+* Run with: ngspice -b simulation/power_path_verify.cir
+
+* Legacy SS14 (40V 1A, Vf ~ 0.41V @ 400mA) vs upgraded B220A (20V 2A, Vf ~ 0.24V @ 400mA)
+.model D_SS14  D(IS=2e-6 N=1.08 RS=0.14 CJO=110p BV=40 IBV=1m)
+.model D_B220A D(IS=2e-4 N=1.05 RS=0.06 CJO=180p BV=20 IBV=1m)
+.model PMOS_AO3401A PMOS(LEVEL=1 VTO=-0.75 KP=28 RD=0.025 RS=0.025 CBD=120p CBS=120p)
+
+* Physics-accurate XC6220B331MR-G 3.3V 1A LDO (series pass-FET draws full I_load from vin -> vout)
+.subckt XC6220_3V3 vin vout gnd
+R_q vin gnd 450k
+B_pass vin vout I = min( max(0, (3.30 - V(vout,gnd)) / 0.02), max(0, (V(vin,gnd) - V(vout,gnd)) / 0.35) )
+.ends
+
+* 1. Nominal Battery (3.70V) + D1 (B220A) + 400mA Wi-Fi Burst + Q1 + R5/C4
+V_batt_3v7 b37_raw 0 DC 3.70
+R_batt_bms_3v7 b37_raw p_plus_3v7 0.10
+R_sw1_3v7 p_plus_3v7 p_sw_3v7 0.03
+D1_3v7 p_sw_3v7 vin_ldo_3v7 D_B220A
+C5_3v7 vin_ldo_3v7 0 10u IC=3.55
+X_U7_3v7 vin_ldo_3v7 v33_3v7 0 XC6220_3V3
+C1_3v7 v33_3v7 c1_esr_3v7 28u IC=3.30
+R_c1_3v7 c1_esr_3v7 0 0.015
+C2_3v7 v33_3v7 c2_esr_3v7 6u IC=3.30
+R_c2_3v7 c2_esr_3v7 0 0.02
+C3_3v7 v33_3v7 0 0.1u IC=3.30
+I_esp_3v7 v33_3v7 0 PULSE(50u 400m 2m 10u 10u 4m 20m)
+
+* MAX17048 RC Filter (R5 1k + C4 0.1uF)
+R5_3v7 p_plus_3v7 u6_vdd_3v7 1k
+C4_3v7 u6_vdd_3v7 0 0.1u IC=3.70
+I_u6_3v7 u6_vdd_3v7 0 DC 23u
+
+* High-side P-MOSFET Q1 (AO3401A) + R1 (100R) + R2 (100k) switching U3 (50mA load)
+V_gpio5 gpio5_n 0 PULSE(3.3 0 1m 2u 2u 2m 20m)
+R1_q1 gpio5_n q1_gate 100
+R2_q1 q1_gate v33_3v7 100k
+M_Q1 u3_vcc q1_gate v33_3v7 v33_3v7 PMOS_AO3401A W=1 L=1
+R_u3 u3_vcc 0 66
+C_u3 u3_vcc 0 1u IC=0
+
+* 2. Low Battery (3.50V) with Upgraded D1 (B220A) -> PASS (>= 3.07V)
+V_batt_3v5 b35_raw 0 DC 3.50
+R_batt_bms_3v5 b35_raw p_plus_3v5 0.13
+D1_3v5 p_plus_3v5 vin_ldo_3v5 D_B220A
+C5_3v5 vin_ldo_3v5 0 10u IC=3.40
+X_U7_3v5 vin_ldo_3v5 v33_3v5 0 XC6220_3V3
+C_bulk_3v5 v33_3v5 0 34u IC=3.30
+I_esp_3v5 v33_3v5 0 PULSE(50u 400m 2m 10u 10u 4m 20m)
+
+* 3. USB 5V Back-Feed Blocking Test (D1 B220A Reverse Bias, SW1 Closed)
+V_batt_bf bf_batt 0 DC 3.70
+V_usb_bf bf_vin 0 DC 5.00
+D1_bf bf_batt bf_vin D_B220A
+
+.tran 5u 8m UIC
+
+.meas tran v33_min_3v7 MIN V(v33_3v7) FROM=2m TO=6m
+.meas tran vd1_drop_3v7 MAX par('V(p_sw_3v7)-V(vin_ldo_3v7)') FROM=2.5m TO=5.5m
+.meas tran v33_min_3v5_b220a MIN V(v33_3v5) FROM=2m TO=6m
+.meas tran vu3_on_v AVG V(u3_vcc) FROM=1.5m TO=2.0m
+.meas tran vq1_drop_mv AVG par('(V(v33_3v7)-V(u3_vcc))*1000') FROM=1.5m TO=2.0m
+.meas tran vu3_off_v MIN V(u3_vcc) FROM=5m TO=8m
+.meas tran i_backfeed_ua AVG par('I(V_batt_bf)*1e6') FROM=1m TO=7m
+
+.end

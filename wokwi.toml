@@ -1,0 +1,17 @@
+# Wokwi for VS Code Configuration — Solar Water Monitoring System (ESP32-C3)
+# 1. Build simulation firmware: pio run -e wokwi_roof   (or: pio run -e wokwi_courtyard)
+# 2. Press F1 -> "Wokwi: Start Simulator"
+# Note: To simulate the exact production binary instead, swap wokwi_roof -> roof below.
+
+[wokwi]
+version = 1
+firmware = '.pio/build/wokwi_courtyard/firmware.bin'
+elf = '.pio/build/wokwi_courtyard/firmware.elf'
+
+[[chip]]
+name = 'max17048'
+binary = 'wokwi/chips/max17048.chip.wasm'
+
+[[chip]]
+name = 'water_sensor_uart'
+binary = 'wokwi/chips/water_sensor_uart.chip.wasm'

@@ -18,7 +18,7 @@ This document details the six hardware fixes applied to [hardware/schematic_upda
    - `Q1` Source (pin 2) connects to `3V3`, Drain (pin 3) feeds `U3.1 (VCC)`, and Gate (pin 1) is pulled up to `3V3` via `R2` (`100kΩ` / `100k`) and driven active-LOW by `U1.1` (`GPIO5`) through `R1` (`100Ω`).
    - `U3` pin 4 (`GND`) ties permanently to system `GND`, and `3.3V` TTL UART signals route to `GPIO0` (`U1.9` TX -> `U3.3` RX) and `GPIO1` (`U1.10` RX <- `U3.2` TX).
 5. **USB Back-Feed Isolation (`SW1` + `D1`) & External Low-$I_q$ 3.3V LDO (`U7`) + MLCC Bank:**
-   - Physical battery disconnect switch `SW1` and Schottky barrier diode `D1` (`SS14` / `MBR0520`) isolate battery `P+` from USB `5V` during firmware flashing (`P+` is never wired to `U1.16 5V`).
+   - Physical battery disconnect switch `SW1` and low-$V_F$ `20V 2A` Schottky barrier diode `D1` (`B220A`, alt `MBRS320` / `PMEG2020EJ`; upgraded from `SS14` / `MBR0520` after Ngspice verification) isolate battery `P+` from USB `5V` during firmware flashing (`P+` is never wired to `U1.16 5V`) while keeping `3V3 >= 3.08V` under `400 mA` Wi-Fi bursts down to `3.50V` battery.
    - External low-quiescent, ultra-low-dropout 3.3V 1000mA regulator `U7` (`XC6220B331MR-G`, alt `AP2112K-3.3`) regulates `VIN_LDO` (decoupled by `C5` `10µF` / `10uF`) to a clean `3V3` rail feeding `U1.14`, decoupled by low-leakage X5R/X7R MLCC capacitors `C1` (`47µF` / `47uF`), `C2` (`10µF` / `10uF`), and `C3` (`0.1µF` / `0.1uF`).
 6. **CN3791 Charge Current Sizing (`R6` / $R_{CS}$) & Designator Cleanup:**
    - All resistor and capacitor designators follow standard `R1..R6` and `C1..C5` naming.
@@ -66,7 +66,7 @@ Every designator below matches [hardware/schematic_updated.json](../hardware/sch
 | `H2` | `1S Li-Ion BMS` | `HDR-1x4` (2.54mm) | 1 | 1S Li-Ion protection board (`1=P+`, `2=P-/GND`, `3=B-`, `4=B+`) |
 | `Q1` | `AO3401A` | `SOT-23` | 1 | High-side P-channel MOSFET switching `U3 VCC` (`1=G`, `2=S`->`3V3`, `3=D`->`U3_VCC`; alt `SI2301`, `DMG2305UX`) |
 | `SW1` | `Battery Disconnect SW` | `SW-SPST-2P` (2.54mm) | 1 | Physical series slide switch/jumper isolating `P+` from `P+_SW` during USB flashing |
-| `D1` | `SS14` | `SMA` / `SOD-123` | 1 | Schottky blocking diode (`Anode=P+_SW`, `Cathode=VIN_LDO`; alt `MBR0520`) preventing USB reverse back-feed |
+| `D1` | `B220A` | `SMA` (`DO-214AC`) | 1 | Low-$V_F$ `20V 2A` Schottky blocking diode (`Anode=P+_SW`, `Cathode=VIN_LDO`; alt `MBRS320` / `PMEG2020EJ`; upgraded from `SS14` / `MBR0520` per Ngspice `400mA` burst simulation to prevent low-battery brownout) |
 | `R1` | `100Ω` | `0805` SMD | 1 | Gate series resistor between `U1.1` (`GPIO5`) and `Q1.1` (`Gate`) |
 | `R2` | `100kΩ` | `0805` SMD | 1 | Pull-up resistor from `Q1.1` (`Gate`) to `3V3` keeping `U3` unpowered during deep sleep |
 | `R3` | `4.7kΩ` | `0805` SMD | 1 | I2C `SDA` (`GPIO6`) pull-up resistor to `3V3` |

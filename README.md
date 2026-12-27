@@ -33,6 +33,7 @@ The firmware architecture separates hardware-agnostic C++17 domain logic (`lib/w
   - [docs/PINOUT_AND_ASSEMBLY.md](docs/PINOUT_AND_ASSEMBLY.md) — GPIO pinout table, ESP32-C3 strapping pin avoidance, ePTFE capillary vent assembly, and bench verification checklist.
   - [docs/BLYNK_AND_CALIBRATION.md](docs/BLYNK_AND_CALIBRATION.md) — Blynk IoT datastreams (`V0..V7`), event codes, wet/dry field calibration guide, and custom web app migration guide.
   - [docs/WIFI_ALTERNATIVES_A_AND_C.md](docs/WIFI_ALTERNATIVES_A_AND_C.md) — Situation selector guide for choosing **Default Direct Wi-Fi**, **Option A (External 2.4 GHz IPEX/Whip Antenna)**, or **Option C (1st-Floor USB-C Bridge in `extras/option_c_bridge/`)** once you test your rooftop signal at home.
+  - [docs/WOKWI_SIMULATION.md](docs/WOKWI_SIMULATION.md) — Run your exact PlatformIO ESP32-C3 firmware in **VS Code + Wokwi Simulator** using [wokwi.toml](wokwi.toml), [diagram.json](diagram.json), and pre-compiled custom WASM chips (`wokwi/chips/`) with live Water Depth & Battery SOC sliders.
 - `scripts/` & `test/`
   - [scripts/verify_easyeda.py](scripts/verify_easyeda.py) — Standalone EasyEDA schematic and PCB DRC/netlist verifier.
   - [scripts/run_native_tests.ps1](scripts/run_native_tests.ps1) — Native Windows CMake + MSVC + CTest runner for `lib/water_core`.
@@ -71,3 +72,4 @@ ctest --test-dir build/native --output-on-failure
 python scripts/verify_easyeda.py
 pytest test/eda test/e2e -v
 ```
+

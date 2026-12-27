@@ -1,0 +1,29 @@
+{
+  "name": "U3 UART Water Level Sensor (3.3V)",
+  "author": "Solar Water Monitoring System",
+  "pins": [
+    "PWR_EN_N",
+    "VCC",
+    "TX",
+    "RX",
+    "GND"
+  ],
+  "controls": [
+    {
+      "id": "waterDepthCm",
+      "label": "Water Depth (cm)",
+      "type": "range",
+      "min": 0,
+      "max": 120,
+      "step": 1
+    },
+    {
+      "id": "faultMode",
+      "label": "Fault (0=OK, 1=BadSum, 2=Silent)",
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 1
+    }
+  ]
+}

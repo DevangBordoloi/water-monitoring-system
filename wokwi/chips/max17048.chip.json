@@ -1,0 +1,36 @@
+{
+  "name": "MAX17048 Fuel Gauge (0x36)",
+  "author": "Solar Water Monitoring System",
+  "pins": [
+    "VDD",
+    "GND",
+    "SDA",
+    "SCL"
+  ],
+  "controls": [
+    {
+      "id": "batteryVolts",
+      "label": "Battery Voltage (V)",
+      "type": "range",
+      "min": 2.8,
+      "max": 4.2,
+      "step": 0.01
+    },
+    {
+      "id": "batterySoc",
+      "label": "Battery SOC (%)",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 0.5
+    },
+    {
+      "id": "i2cFault",
+      "label": "I2C Fault (0=OK, 1=NACK)",
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "step": 1
+    }
+  ]
+}

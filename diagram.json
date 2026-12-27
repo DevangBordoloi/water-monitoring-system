@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "author": "Solar Water Monitoring System",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-c3-devkitm-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "chip-water_sensor_uart",
+      "id": "u3_sensor",
+      "top": -40,
+      "left": 240,
+      "attrs": {
+        "waterDepthCm": "65",
+        "faultMode": "0"
+      }
+    },
+    {
+      "type": "chip-max17048",
+      "id": "u6_max17048",
+      "top": 140,
+      "left": -240,
+      "attrs": {
+        "batteryVolts": "3.95",
+        "batterySoc": "82.0",
+        "i2cFault": "0"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_q1_pwr",
+      "top": -110,
+      "left": 140,
+      "attrs": {
+        "color": "green",
+        "label": "Q1 Sensor PWR (GPIO5 Active-LOW)"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led",
+      "top": -40,
+      "left": 120,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:5", "u3_sensor:PWR_EN_N", "purple", [ "h0" ] ],
+    [ "esp:1", "u3_sensor:TX", "blue", [ "h0" ] ],
+    [ "esp:0", "u3_sensor:RX", "cyan", [ "h0" ] ],
+    [ "esp:3V3.1", "u3_sensor:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.1", "u3_sensor:GND", "black", [ "h0" ] ],
+
+    [ "esp:6", "u6_max17048:SDA", "green", [ "h0" ] ],
+    [ "esp:7", "u6_max17048:SCL", "yellow", [ "h0" ] ],
+    [ "esp:3V3.1", "u6_max17048:VDD", "red", [ "h0" ] ],
+    [ "esp:GND.2", "u6_max17048:GND", "black", [ "h0" ] ],
+
+    [ "esp:3V3.2", "r_led:1", "red", [ "h0" ] ],
+    [ "r_led:2", "led_q1_pwr:A", "red", [ "h0" ] ],
+    [ "led_q1_pwr:C", "esp:5", "purple", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}

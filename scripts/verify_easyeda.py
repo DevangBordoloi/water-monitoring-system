@@ -85,7 +85,7 @@ CANONICAL_PART_IDENTIFIERS: dict[str, str] = {
     "U1": "ESP32-C3",
     "U6": "MAX17048",
     "U7": "XC6220",
-    "D1": "SS14",
+    "D1": "B220A",
     "Q1": "AO3401",
     "H1": "CN3791",
     "H2": "BMS",

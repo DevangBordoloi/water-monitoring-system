@@ -357,7 +357,7 @@ def test_adversarial_r6_120mohm_equivalent_accepted(sch_data: dict, pcb_data: di
         ("C1", "47µF", "1pF"),
         ("C3", "0.1µF", "10µF"),
         ("U7", "XC6220B331MR-G", "AMS1117-5.0"),
-        ("D1", "SS14", "1N4007"),
+        ("D1", "B220A", "1N4007"),
         ("U6", "MAX17048G+T10", "INA219"),
         ("U1", "ESP32-C3 SUPERMINI_TH", "ATmega328P"),
         ("H1", "CN3791", "TP4056"),

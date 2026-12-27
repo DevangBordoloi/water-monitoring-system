@@ -219,6 +219,20 @@ bool Esp32NetworkClient::isConnected() const {
 // ---------------------------------------------------------------------------
 
 void Esp32PowerSleepController::enterDeepSleep(std::uint64_t durationUs) {
+#ifdef DEBUG_BENCH
+    // Bench: skip deep sleep so USB serial stays up; release holds so the next cycle can drive GPIO5.
+    Serial.printf("[bench] would deep-sleep %llus; waiting 10s instead\n",
+                  static_cast<unsigned long long>(durationUs / 1000000ULL));
+    Serial.flush();
+    delay(10000);
+    gpio_deep_sleep_hold_dis();
+    return;
+#endif
+#if defined(WOKWI_SIM)
+    Serial.printf("[WOKWI] Entering deep sleep for %llu s...\r\n",
+                  static_cast<unsigned long long>(durationUs / 1000000ULL));
+    Serial.flush();
+#endif
     esp_sleep_enable_timer_wakeup(durationUs);
     esp_deep_sleep_start();
 }

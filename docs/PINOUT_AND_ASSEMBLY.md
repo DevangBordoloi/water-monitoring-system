@@ -39,7 +39,7 @@ To ensure deterministic boot and zero I2C/UART bus glitches on wake from deep sl
 - **Solution:** Terminate the sensor cable inside an IP65/IP67 polycarbonate enclosure through a bottom-facing PG7/M12 cable gland with a drip loop, keep the capillary tube opening dry inside the box (with a small silica-gel desiccant packet), and install an **IP67 ePTFE (Gore-Tex membrane) pressure-equalization vent plug** on the shaded bottom/side wall of the enclosure.
 
 ### B. USB-C Firmware Flashing & Battery Disconnect Switch (`SW1`)
-- Although Schottky diode `D1` (`SS14`) and the `3.3V` LDO `U7` block reverse current from reaching battery `P+`, always flip the physical battery disconnect switch **`SW1` to OFF** before plugging a USB-C cable into `U1` for firmware flashing or serial debugging.
+- Although low-$V_F$ Schottky diode `D1` (`B220A`) and the `3.3V` LDO `U7` block reverse current from reaching battery `P+`, always flip the physical battery disconnect switch **`SW1` to OFF** before plugging a USB-C cable into `U1` for firmware flashing or serial debugging.
 - For ultra-low deep-sleep current (`< 50 µA`), desolder or carefully remove the onboard continuous `PWR` LED on the ESP32-C3 SuperMini (`U1`).
 
 ### C. Pre-Deployment 2.4 GHz Home Wi-Fi RSSI Check

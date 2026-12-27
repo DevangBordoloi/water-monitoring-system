@@ -26,14 +26,16 @@ class BlynkTransport final : public water_core::ITelemetryTransport {
 public:
     explicit BlynkTransport(const char* authToken,
                             const char* serverHost = "blynk.cloud",
-                            std::uint16_t serverPort = 80U);
+                            std::uint16_t serverPort = 80U,
+                            const water_core::AlertFlags* previousAlerts = nullptr,
+                            water_core::AlertFlags* persistAlertsTarget = nullptr);
     ~BlynkTransport() override = default;
 
     // Non-blocking connection using Blynk.config() + Blynk.connect(timeoutMs).
     // Never uses blocking Blynk.begin() so solar nodes cannot hang if cloud is unreachable.
     bool connect(std::uint32_t timeoutMs) override;
 
-    // Publishes virtual pins V0..V7 and triggers Blynk.logEvent() for active alerts.
+    // Publishes virtual pins V0..V7 and triggers Blynk.logEvent() on rising-edge alerts.
     bool publish(const water_core::TelemetryReading& reading,
                  const water_core::AlertFlags& alerts) override;
 
@@ -43,6 +45,8 @@ private:
     const char* authToken_;
     const char* serverHost_;
     std::uint16_t serverPort_;
+    const water_core::AlertFlags* previousAlerts_ = nullptr;
+    water_core::AlertFlags* persistAlertsTarget_ = nullptr;
     bool connected_ = false;
 };
 
